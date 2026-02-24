@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* Background Stars */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+/* Shooting Stars */
+.shooting-star{
+    position:absolute;
+    width:100px;
+    height:2px;
+    background:linear-gradient(90deg, white, transparent);
+    animation:shoot 3s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes shoot{
+    0%{
+        transform:translateX(-200px) translateY(-200px) rotate(45deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateX(100vw) translateY(100vh) rotate(45deg);
+        opacity:0;
+    }
+}
+
+/* Glass Card */
+.container{
+    text-align:center;
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.05);
+    box-shadow: 0 0 40px rgba(255,77,166,0.3);
+    animation: float 6s ease-in-out infinite;
+    opacity:0;
+    animation-delay:2s;
+    animation-fill-mode:forwards;
+    animation-name: fadeIn, float;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+/* Glowing Name */
+h1{
+    font-size:3rem;
+    letter-spacing:4px;
+    background: linear-gradient(90deg,#ff4da6,#ffd700,#ff4da6);
+    background-size:200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation: shimmer 4s infinite;
+}
+
+@keyframes shimmer{
+    0%{background-position:0%;}
+    100%{background-position:200%;}
+}
+
+p{
+    margin-top:20px;
+    font-size:1.2rem;
+    line-height:1.6;
+    opacity:0;
+    animation:fadeText 4s forwards 4s;
+}
+
+@keyframes fadeText{
+    to{opacity:1;}
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:#ff4da6;
+    font-size:20px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-250px) scale(1.5);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Victoria ✨</h1>
+    <p>Some people feel like home.<br>You feel like something even rarer.</p>
+</div>
+
+<script>
+// Generate Background Stars
+for(let i=0;i<250;i++){
+    let star = document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"%";
+    star.style.left=Math.random()*100+"%";
+    star.style.animationDuration=(Math.random()*3+1)+"s";
+    document.body.appendChild(star);
+}
+
+// Generate Shooting Stars Occasionally
+setInterval(()=>{
+    let shootingStar = document.createElement("div");
+    shootingStar.className="shooting-star";
+    shootingStar.style.top=Math.random()*50+"%";
+    shootingStar.style.left=Math.random()*50+"%";
+    document.body.appendChild(shootingStar);
+
+    setTimeout(()=>{
+        shootingStar.remove();
+    },3000);
+},4000);
+
+// Floating Hearts on Click
+document.addEventListener("click", function(e){
+    for(let i=0;i<6;i++){
+        let heart = document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤";
+        heart.style.left=(e.clientX + Math.random()*40 -20)+"px";
+        heart.style.top=(e.clientY + Math.random()*40 -20)+"px";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },4000);
+    }
+});
+</script>
+
+</body>
+</html>
